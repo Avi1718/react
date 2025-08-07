@@ -1,0 +1,21 @@
+import {useEffect, useState} from "react"
+
+
+function useCurrencyInfo(currency){
+    const [data, setData] = useState({})
+    useEffect(() => {
+        fetch(`https://api.exchangerate-api.com/v4/latest/${currency}`)
+        .then((res) => res.json())
+        .then((res) => {
+            setData(res.rates)
+            console.log("API Response:", res.rates);
+        })
+        .catch((error) => {
+            console.error("Error fetching currency data:", error);
+        })
+    }, [currency])
+    console.log("Current data:", data);
+    return data
+}
+
+export default useCurrencyInfo;
